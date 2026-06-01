@@ -1,0 +1,26 @@
+import TaskItem from "./TaskItem";
+
+function TaskList({
+  tasks,
+  toggleTask,
+  deleteTask,
+}) {
+  return (
+    <div>
+      {tasks.length === 0 ? (
+        <p>No Tasks Available</p>
+      ) : (
+        tasks.map((task) => (
+          <TaskItem
+            key={task.id}
+            task={task}
+            toggleTask={toggleTask}
+            deleteTask={deleteTask}
+          />
+        ))
+      )}
+    </div>
+  );
+}
+
+export default TaskList;
